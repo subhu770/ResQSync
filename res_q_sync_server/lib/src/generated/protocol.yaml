@@ -1,0 +1,18 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+incident:
+  - createIncident:
+  - getIncidents:
+  - updateIncidentStatus:
+  - watchIncidents:
+greeting:
+  - hello:

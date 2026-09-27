@@ -1,0 +1,11 @@
+class: Incident
+table: incident
+fields:
+  title: String
+  description: String
+  latitude: double
+  longitude: double
+  status: String
+  priority: String
+  reportedAt: DateTime
+  assignedResponder: String?

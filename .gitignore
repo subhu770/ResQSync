@@ -1,0 +1,47 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Build artifacts
+build/
+**/build/
+web/app
+doc/api/
+**/doc/api/
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Sensitive credentials & passwords
+config/passwords.yaml
+**/passwords.yaml
+*.env
+*.env.*
+config/firebase_service_account_key.json
+**/firebase_service_account_key.json
+
+# Serverpod runtime artifacts & SQLite test databases
+.serverpod/
+**/.serverpod/
+**/sp_*.db*
+
+# Agents & IDEs
+.dart_skills/
+.agents/
+.claude/
+.gemini/
+.cursor/
+.vscode/mcp.json
+.codex/
+.mcp.json
+.scloud/
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
