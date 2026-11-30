@@ -548,8 +548,9 @@ class _IncidentEndpoint {
   }
 
   _ida.Future<List<_ivzb0u9m.Incident>> getIncidents(
-    _ist.TestSessionBuilder sessionBuilder,
-  ) async {
+    _ist.TestSessionBuilder sessionBuilder, {
+    required String organizationId,
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
@@ -561,7 +562,7 @@ class _IncidentEndpoint {
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'incident',
           methodName: 'getIncidents',
-          parameters: _ist.testObjectToJson({}),
+          parameters: _ist.testObjectToJson({'organizationId': organizationId}),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -582,7 +583,10 @@ class _IncidentEndpoint {
     int id,
     String status,
     String responder,
-  ) async {
+    int expectedVersion, {
+    required String organizationId,
+    required String role,
+  }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
@@ -598,6 +602,9 @@ class _IncidentEndpoint {
             'id': id,
             'status': status,
             'responder': responder,
+            'expectedVersion': expectedVersion,
+            'organizationId': organizationId,
+            'role': role,
           }),
           serializationManager: _serializationManager,
         );
@@ -615,8 +622,9 @@ class _IncidentEndpoint {
   }
 
   _ida.Stream<_ivzb0u9m.Incident> watchIncidents(
-    _ist.TestSessionBuilder sessionBuilder,
-  ) {
+    _ist.TestSessionBuilder sessionBuilder, {
+    required String organizationId,
+  }) {
     var _localTestStreamManager = _ist.TestStreamManager<_ivzb0u9m.Incident>();
     _ist.callStreamFunctionAndHandleExceptions(
       () async {
@@ -630,7 +638,7 @@ class _IncidentEndpoint {
               createSessionCallback: (_) => _localUniqueSession,
               endpointPath: 'incident',
               methodName: 'watchIncidents',
-              arguments: {},
+              arguments: {'organizationId': organizationId},
               requestedInputStreams: [],
               serializationManager: _serializationManager,
             );

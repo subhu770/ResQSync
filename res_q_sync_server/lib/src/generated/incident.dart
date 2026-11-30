@@ -24,7 +24,10 @@ abstract class Incident
     required this.priority,
     required this.reportedAt,
     this.assignedResponder,
-  });
+    int? version,
+    String? organizationId,
+  }) : version = version ?? 1,
+       organizationId = organizationId ?? 'default-org';
 
   factory Incident({
     int? id,
@@ -36,6 +39,8 @@ abstract class Incident
     required String priority,
     required DateTime reportedAt,
     String? assignedResponder,
+    int? version,
+    String? organizationId,
   }) = _IncidentImpl;
 
   factory Incident.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -51,6 +56,8 @@ abstract class Incident
         jsonSerialization['reportedAt'],
       ),
       assignedResponder: jsonSerialization['assignedResponder'] as String?,
+      version: jsonSerialization['version'] as int?,
+      organizationId: jsonSerialization['organizationId'] as String?,
     );
   }
 
@@ -77,6 +84,10 @@ abstract class Incident
 
   String? assignedResponder;
 
+  int version;
+
+  String organizationId;
+
   @override
   _is.Table<int?> get table => t;
 
@@ -93,6 +104,8 @@ abstract class Incident
     String? priority,
     DateTime? reportedAt,
     String? assignedResponder,
+    int? version,
+    String? organizationId,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -107,6 +120,8 @@ abstract class Incident
       'priority': priority,
       'reportedAt': reportedAt.toJson(),
       if (assignedResponder != null) 'assignedResponder': assignedResponder,
+      'version': version,
+      'organizationId': organizationId,
     };
   }
 
@@ -123,6 +138,8 @@ abstract class Incident
       'priority': priority,
       'reportedAt': reportedAt.toJson(),
       if (assignedResponder != null) 'assignedResponder': assignedResponder,
+      'version': version,
+      'organizationId': organizationId,
     };
   }
 
@@ -167,6 +184,8 @@ class _IncidentImpl extends Incident {
     required String priority,
     required DateTime reportedAt,
     String? assignedResponder,
+    int? version,
+    String? organizationId,
   }) : super._(
          id: id,
          title: title,
@@ -177,6 +196,8 @@ class _IncidentImpl extends Incident {
          priority: priority,
          reportedAt: reportedAt,
          assignedResponder: assignedResponder,
+         version: version,
+         organizationId: organizationId,
        );
 
   /// Returns a shallow copy of this [Incident]
@@ -193,6 +214,8 @@ class _IncidentImpl extends Incident {
     String? priority,
     DateTime? reportedAt,
     Object? assignedResponder = _Undefined,
+    int? version,
+    String? organizationId,
   }) {
     return Incident(
       id: id is int? ? id : this.id,
@@ -206,6 +229,8 @@ class _IncidentImpl extends Incident {
       assignedResponder: assignedResponder is String?
           ? assignedResponder
           : this.assignedResponder,
+      version: version ?? this.version,
+      organizationId: organizationId ?? this.organizationId,
     );
   }
 }
@@ -254,6 +279,17 @@ class IncidentUpdateTable extends _is.UpdateTable<IncidentTable> {
         table.assignedResponder,
         value,
       );
+
+  _is.ColumnValue<int, int> version(int value) => _is.ColumnValue(
+    table.version,
+    value,
+  );
+
+  _is.ColumnValue<String, String> organizationId(String value) =>
+      _is.ColumnValue(
+        table.organizationId,
+        value,
+      );
 }
 
 class IncidentTable extends _is.Table<int?> {
@@ -291,6 +327,16 @@ class IncidentTable extends _is.Table<int?> {
       'assignedResponder',
       this,
     );
+    version = _is.ColumnInt(
+      'version',
+      this,
+      hasDefault: true,
+    );
+    organizationId = _is.ColumnString(
+      'organizationId',
+      this,
+      hasDefault: true,
+    );
   }
 
   late final IncidentUpdateTable updateTable;
@@ -311,6 +357,10 @@ class IncidentTable extends _is.Table<int?> {
 
   late final _is.ColumnString assignedResponder;
 
+  late final _is.ColumnInt version;
+
+  late final _is.ColumnString organizationId;
+
   @override
   List<_is.Column> get columns => [
     id,
@@ -322,6 +372,8 @@ class IncidentTable extends _is.Table<int?> {
     priority,
     reportedAt,
     assignedResponder,
+    version,
+    organizationId,
   ];
 }
 

@@ -256,7 +256,8 @@ class EndpointIncident extends _isc.EndpointRef {
   String get name => 'incident';
 
   /// Creates a new incident, persists it in PostgreSQL, and broadcasts
-  /// the created incident in real-time to all connected dispatchers/listeners.
+  /// the created incident in real-time to all connected dispatchers/listeners
+  /// in the same organization.
   _ida.Future<_igbgra5d.Incident> createIncident(_igbgra5d.Incident incident) =>
       caller.callServerEndpoint<_igbgra5d.Incident>(
         'incident',
@@ -264,40 +265,54 @@ class EndpointIncident extends _isc.EndpointRef {
         {'incident': incident},
       );
 
-  /// Retrieves all active/active-state incidents ordered by reportedAt descending.
-  _ida.Future<List<_igbgra5d.Incident>> getIncidents() =>
-      caller.callServerEndpoint<List<_igbgra5d.Incident>>(
-        'incident',
-        'getIncidents',
-        {},
-      );
+  /// Retrieves all incidents for [organizationId] ordered by reportedAt descending.
+  _ida.Future<List<_igbgra5d.Incident>> getIncidents({
+    required String organizationId,
+  }) => caller.callServerEndpoint<List<_igbgra5d.Incident>>(
+    'incident',
+    'getIncidents',
+    {'organizationId': organizationId},
+  );
 
-  /// Updates the status and assigned responder of an incident and broadcasts
-  /// the updated incident in real-time.
+  /// Updates the status and assigned responder of an incident using optimistic
+  /// concurrency control ([expectedVersion]), organization scoping
+  /// ([organizationId]), and role-based access control ([role] must be
+  /// `'dispatcher'`), then broadcasts the updated incident to the org channel.
+  ///
+  /// Throws [IncidentConflictException] if the stored version does not match
+  /// [expectedVersion].
   _ida.Future<_igbgra5d.Incident?> updateIncidentStatus(
     int id,
     String status,
     String responder,
-  ) => caller.callServerEndpoint<_igbgra5d.Incident?>(
+    int expectedVersion, {
+    required String organizationId,
+    required String role,
+  }) => caller.callServerEndpoint<_igbgra5d.Incident?>(
     'incident',
     'updateIncidentStatus',
     {
       'id': id,
       'status': status,
       'responder': responder,
+      'expectedVersion': expectedVersion,
+      'organizationId': organizationId,
+      'role': role,
     },
   );
 
-  /// Real-time stream providing live incident updates (new incidents and status changes)
-  /// to subscribed clients over WebSocket / Serverpod streaming.
-  _ida.Stream<_igbgra5d.Incident> watchIncidents() =>
+  /// Real-time stream providing live incident updates (new incidents and status
+  /// changes) for [organizationId] over WebSocket / Serverpod streaming.
+  _ida.Stream<_igbgra5d.Incident> watchIncidents({
+    required String organizationId,
+  }) =>
       caller.callStreamingServerEndpoint<
         _ida.Stream<_igbgra5d.Incident>,
         _igbgra5d.Incident
       >(
         'incident',
         'watchIncidents',
-        {},
+        {'organizationId': organizationId},
         {},
       );
 }

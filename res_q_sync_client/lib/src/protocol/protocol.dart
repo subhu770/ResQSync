@@ -19,8 +19,10 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'incident.dart' as _iy4wsyyx;
+import 'incident_conflict_exception.dart' as _ickxat04;
 export 'greetings/greeting.dart';
 export 'incident.dart';
+export 'incident_conflict_exception.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager {
@@ -63,11 +65,20 @@ class Protocol extends _isc.SerializationManager {
     if (t == _iy4wsyyx.Incident) {
       return _iy4wsyyx.Incident.fromJson(data) as T;
     }
+    if (t == _ickxat04.IncidentConflictException) {
+      return _ickxat04.IncidentConflictException.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iy4wsyyx.Incident?>()) {
       return (data != null ? _iy4wsyyx.Incident.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ickxat04.IncidentConflictException?>()) {
+      return (data != null
+              ? _ickxat04.IncidentConflictException.fromJson(data)
+              : null)
+          as T;
     }
     if (t == List<_igbgra5d.Incident>) {
       return (data as List)
@@ -88,6 +99,7 @@ class Protocol extends _isc.SerializationManager {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
       _iy4wsyyx.Incident => 'Incident',
+      _ickxat04.IncidentConflictException => 'IncidentConflictException',
       _ => null,
     };
   }
@@ -106,6 +118,8 @@ class Protocol extends _isc.SerializationManager {
         return 'Greeting';
       case _iy4wsyyx.Incident():
         return 'Incident';
+      case _ickxat04.IncidentConflictException():
+        return 'IncidentConflictException';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -133,6 +147,9 @@ class Protocol extends _isc.SerializationManager {
     }
     if (dataClassName == 'Incident') {
       return deserialize<_iy4wsyyx.Incident>(data['data']);
+    }
+    if (dataClassName == 'IncidentConflictException') {
+      return deserialize<_ickxat04.IncidentConflictException>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);

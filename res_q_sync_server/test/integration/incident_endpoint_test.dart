@@ -61,7 +61,10 @@ void main() {
         await endpoints.incident.createIncident(sessionBuilder, incidentOlder);
         await endpoints.incident.createIncident(sessionBuilder, incidentNewer);
 
-        final incidents = await endpoints.incident.getIncidents(sessionBuilder);
+        final incidents = await endpoints.incident.getIncidents(
+          sessionBuilder,
+          organizationId: 'default-org',
+        );
         expect(incidents, isNotEmpty);
 
         // Verify descending order
@@ -95,18 +98,51 @@ void main() {
           incident,
         );
         expect(created.id, isNotNull);
+        expect(created.version, 1);
 
         final updated = await endpoints.incident.updateIncidentStatus(
           sessionBuilder,
           created.id!,
           'dispatched',
           'Unit-Echo-4',
+          created.version,
+          organizationId: created.organizationId,
+          role: 'dispatcher',
         );
 
         expect(updated, isNotNull);
         expect(updated!.id, created.id);
         expect(updated.status, 'dispatched');
         expect(updated.assignedResponder, 'Unit-Echo-4');
+        expect(updated.version, 2);
+
+        // Non-dispatcher role must be rejected
+        await expectLater(
+          endpoints.incident.updateIncidentStatus(
+            sessionBuilder,
+            created.id!,
+            'resolved',
+            'Unit-Echo-5',
+            updated.version,
+            organizationId: created.organizationId,
+            role: 'reporter',
+          ),
+          throwsA(isA<Exception>()),
+        );
+
+        // Stale version update must throw IncidentConflictException
+        await expectLater(
+          endpoints.incident.updateIncidentStatus(
+            sessionBuilder,
+            created.id!,
+            'resolved',
+            'Unit-Echo-5',
+            created.version,
+            organizationId: created.organizationId,
+            role: 'dispatcher',
+          ),
+          throwsA(isA<IncidentConflictException>()),
+        );
       },
     );
   });

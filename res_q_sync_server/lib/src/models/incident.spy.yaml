@@ -9,3 +9,5 @@ fields:
   priority: String
   reportedAt: DateTime
   assignedResponder: String?
+  version: int, default=1
+  organizationId: String, default='default-org'

@@ -20,8 +20,10 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'incident.dart' as _iy4wsyyx;
+import 'incident_conflict_exception.dart' as _ickxat04;
 export 'greetings/greeting.dart';
 export 'incident.dart';
+export 'incident_conflict_exception.dart';
 
 class Protocol extends _is.DatabaseSerializationManager {
   Protocol._();
@@ -92,6 +94,20 @@ class Protocol extends _is.DatabaseSerializationManager {
           isNullable: true,
           dartType: 'String?',
         ),
+        _isp.ColumnDefinition(
+          name: 'version',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '1',
+        ),
+        _isp.ColumnDefinition(
+          name: 'organizationId',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'default-org\'',
+        ),
       ],
       foreignKeys: [],
       indexes: [],
@@ -135,11 +151,20 @@ class Protocol extends _is.DatabaseSerializationManager {
     if (t == _iy4wsyyx.Incident) {
       return _iy4wsyyx.Incident.fromJson(data) as T;
     }
+    if (t == _ickxat04.IncidentConflictException) {
+      return _ickxat04.IncidentConflictException.fromJson(data) as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_iy4wsyyx.Incident?>()) {
       return (data != null ? _iy4wsyyx.Incident.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ickxat04.IncidentConflictException?>()) {
+      return (data != null
+              ? _ickxat04.IncidentConflictException.fromJson(data)
+              : null)
+          as T;
     }
     if (t == List<_ivzb0u9m.Incident>) {
       return (data as List)
@@ -163,6 +188,7 @@ class Protocol extends _is.DatabaseSerializationManager {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
       _iy4wsyyx.Incident => 'Incident',
+      _ickxat04.IncidentConflictException => 'IncidentConflictException',
       _ => null,
     };
   }
@@ -181,6 +207,8 @@ class Protocol extends _is.DatabaseSerializationManager {
         return 'Greeting';
       case _iy4wsyyx.Incident():
         return 'Incident';
+      case _ickxat04.IncidentConflictException():
+        return 'IncidentConflictException';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -212,6 +240,9 @@ class Protocol extends _is.DatabaseSerializationManager {
     }
     if (dataClassName == 'Incident') {
       return deserialize<_iy4wsyyx.Incident>(data['data']);
+    }
+    if (dataClassName == 'IncidentConflictException') {
+      return deserialize<_ickxat04.IncidentConflictException>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);

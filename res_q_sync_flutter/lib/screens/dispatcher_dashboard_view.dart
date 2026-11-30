@@ -78,9 +78,39 @@ class _DispatcherDashboardViewState extends State<DispatcherDashboardView> {
     }).toList();
   }
 
+  void _showConflictAlert() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Row(
+          children: [
+            Icon(
+              Icons.sync_problem_rounded,
+              color: Colors.white,
+              size: 18,
+            ),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Conflict: Incident updated by another dispatcher. Refreshing state...',
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: AppTheme.warningMedium,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   Future<void> _handleDispatch(int id, String responder) async {
     try {
-      final success = await _service.dispatchIncident(id, responder);
+      final success = await _service.dispatchIncident(
+        id,
+        responder,
+        organizationId: _service.organizationId,
+        role: 'dispatcher',
+      );
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -102,6 +132,8 @@ class _DispatcherDashboardViewState extends State<DispatcherDashboardView> {
           ),
         );
       }
+    } on IncidentConflictException {
+      _showConflictAlert();
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -116,7 +148,11 @@ class _DispatcherDashboardViewState extends State<DispatcherDashboardView> {
 
   Future<void> _handleResolve(int id) async {
     try {
-      final success = await _service.resolveIncident(id);
+      final success = await _service.resolveIncident(
+        id,
+        organizationId: _service.organizationId,
+        role: 'dispatcher',
+      );
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -136,6 +172,8 @@ class _DispatcherDashboardViewState extends State<DispatcherDashboardView> {
           ),
         );
       }
+    } on IncidentConflictException {
+      _showConflictAlert();
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -195,7 +233,7 @@ class _DispatcherDashboardViewState extends State<DispatcherDashboardView> {
                           ),
                         ),
                         LiveIndicator(
-                          isConnected: _service.isStreamingConnected,
+                          connectionState: _service.connectionState,
                         ),
                         const SizedBox(width: 12),
                         IconButton.filledTonal(

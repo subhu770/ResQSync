@@ -1,0 +1,6 @@
+exception: IncidentConflictException
+fields:
+  message: String
+  incidentId: int
+  expectedVersion: int
+  currentVersion: int

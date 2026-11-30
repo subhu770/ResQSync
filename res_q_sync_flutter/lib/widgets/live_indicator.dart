@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import '../services/incident_service.dart';
 import '../theme/app_theme.dart';
 
 class LiveIndicator extends StatefulWidget {
-  final bool isConnected;
+  final StreamingConnectionState connectionState;
 
   const LiveIndicator({
     super.key,
-    required this.isConnected,
+    required this.connectionState,
   });
 
   @override
@@ -38,10 +39,14 @@ class _LiveIndicatorState extends State<LiveIndicator>
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = widget.isConnected
-        ? AppTheme.infoLow
-        : AppTheme.emergencyHigh;
-    final statusText = widget.isConnected ? 'LIVE WS' : 'CONNECTING...';
+    final isConnected =
+        widget.connectionState == StreamingConnectionState.connected;
+    final statusColor = switch (widget.connectionState) {
+      StreamingConnectionState.connected => AppTheme.infoLow,
+      StreamingConnectionState.connecting => AppTheme.warningMedium,
+      StreamingConnectionState.disconnected => AppTheme.emergencyHigh,
+    };
+    final statusText = isConnected ? 'LIVE WS' : 'RECONNECTING...';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -67,7 +72,7 @@ class _LiveIndicatorState extends State<LiveIndicator>
                   color: statusColor.withAlpha(
                     (_animation.value * 255).toInt(),
                   ),
-                  boxShadow: widget.isConnected
+                  boxShadow: isConnected
                       ? [
                           BoxShadow(
                             color: statusColor.withAlpha(150),

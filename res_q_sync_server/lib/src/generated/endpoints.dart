@@ -281,13 +281,22 @@ class Endpoints extends _is.EndpointDispatch {
         ),
         'getIncidents': _is.MethodConnector(
           name: 'getIncidents',
-          params: {},
+          params: {
+            'organizationId': _is.ParameterDescription(
+              name: 'organizationId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
           call:
               (
                 _is.Session session,
                 Map<String, dynamic> params,
               ) async => (endpoints['incident'] as _idvfe0v9.IncidentEndpoint)
-                  .getIncidents(session),
+                  .getIncidents(
+                    session,
+                    organizationId: params['organizationId'],
+                  ),
         ),
         'updateIncidentStatus': _is.MethodConnector(
           name: 'updateIncidentStatus',
@@ -307,6 +316,21 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<String>(),
               nullable: false,
             ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'organizationId': _is.ParameterDescription(
+              name: 'organizationId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
           },
           call:
               (
@@ -318,11 +342,20 @@ class Endpoints extends _is.EndpointDispatch {
                     params['id'],
                     params['status'],
                     params['responder'],
+                    params['expectedVersion'],
+                    organizationId: params['organizationId'],
+                    role: params['role'],
                   ),
         ),
         'watchIncidents': _is.MethodStreamConnector(
           name: 'watchIncidents',
-          params: {},
+          params: {
+            'organizationId': _is.ParameterDescription(
+              name: 'organizationId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
           streamParams: {},
           returnType: _is.MethodStreamReturnType.streamType,
           call:
@@ -331,7 +364,10 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
                 Map<String, Stream> streamParams,
               ) => (endpoints['incident'] as _idvfe0v9.IncidentEndpoint)
-                  .watchIncidents(session),
+                  .watchIncidents(
+                    session,
+                    organizationId: params['organizationId'],
+                  ),
         ),
       },
     );
